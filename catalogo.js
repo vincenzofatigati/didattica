@@ -1,0 +1,62 @@
+/*
+  CATALOGO DEI MATERIALI
+  ──────────────────────
+  Questo è l'unico file da modificare per aggiungere, togliere o spostare materiali.
+
+  • Per AGGIUNGERE una pagina: copia una riga { ... } dentro la disciplina giusta e cambia i testi.
+      titolo  → il nome che compare nella lista
+      desc    → una frase breve su cosa contiene
+      link    → l'indirizzo della pagina (completo, oppure una cartella di questa repository: "inglese/conditionals/")
+      tipo    → una parola: "simulazione", "esercizi", "ripasso", "quiz", "scheda"…
+      classe  → facoltativo, es. "4BSC"
+
+  • Per AGGIUNGERE una disciplina: copia un blocco { nome: ..., materiali: [ ... ] }.
+      colore  → un colore in formato esadecimale (es. "#2f6fde")
+
+  • Una disciplina senza materiali compare comunque, con la scritta "In preparazione".
+*/
+
+const DISCIPLINE = [
+  {
+    nome: "Matematica",
+    colore: "#d2343f",
+    materiali: [
+      { titolo: "Le percentuali", desc: "Le tre formule, calcolatore passo passo e griglia da 100.", tipo: "esercizi",
+        link: "https://vincenzofatigati.github.io/matematica-interattiva/percentuali/" },
+      { titolo: "Multipli e divisori", desc: "Rettangoli di piastrelle, divisione con resto, tabella del 100.", tipo: "simulazione",
+        link: "https://vincenzofatigati.github.io/matematica-interattiva/multipli-divisori/" },
+      { titolo: "MCD e mcm", desc: "Esercizi con correzione: elenchi, scomposizione, problemi.", tipo: "esercizi",
+        link: "https://vincenzofatigati.github.io/matematica-interattiva/mcd-mcm/" },
+      { titolo: "Quadrato di binomio", desc: "Sviluppo passo passo con il disegno delle aree.", tipo: "simulazione",
+        link: "https://vincenzofatigati.github.io/matematica-interattiva/quadrato-binomio/" },
+    ],
+  },
+  {
+    nome: "Scienze",
+    colore: "#1f8a5b",
+    materiali: [
+      { titolo: "Keplero e Newton", desc: "Le tre leggi di Keplero e la gravitazione, con esercizi generati a caso.", tipo: "simulazione",
+        link: "https://vincenzofatigati.github.io/scienze-naturali/keplero-newton/" },
+    ],
+  },
+  {
+    nome: "Filosofia",
+    colore: "#7b4fd6",
+    materiali: [],
+  },
+  {
+    nome: "Storia",
+    colore: "#c27a12",
+    materiali: [],
+  },
+  {
+    nome: "Inglese",
+    colore: "#2f6fde",
+    materiali: [],
+  },
+  {
+    nome: "Scienze umane",
+    colore: "#d0457f",
+    materiali: [],
+  },
+];

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Didattica · Vincenzo Fatigati</title>
+<meta name="description" content="Materiali didattici interattivi per disciplina: matematica, scienze, filosofia, storia, inglese, scienze umane.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23161719'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' text-anchor='middle' fill='%23f6f4ef'>d</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6f4ef,#121316);
+  --ink:light-dark(#161719,#ecebe6);
+  --soft:light-dark(#6b6a66,#9c9b96);
+  --faint:light-dark(#e3e0d8,#26272b);
+  --card:light-dark(#ffffff,#1a1b1f);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(5vw,20px)}
+
+/* intestazione */
+header{padding:clamp(56px,11vw,120px) 0 clamp(28px,5vw,44px)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,13vw,7.2rem);line-height:.92;letter-spacing:-.035em;margin:0}
+h1 em{font-style:italic;color:var(--soft)}
+.lead{max-width:52ch;margin:22px 0 0;font-size:1.08rem;color:var(--soft)}
+.lead b{color:var(--ink);font-weight:500}
+
+/* barra discipline + ricerca */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--faint)}
+.bar .wrap{display:flex;gap:14px;align-items:center;padding-top:12px;padding-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--faint);background:var(--card);text-decoration:none;font-size:.88rem;font-weight:500;transition:border-color .2s}
+.chip:hover{border-color:var(--c)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chip small{color:var(--soft);font-weight:400}
+.search{flex:0 1 220px;min-width:0;font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--faint);background:var(--card);color:var(--ink)}
+.search::placeholder{color:var(--soft)}
+.search:focus{outline:none;border-color:var(--ink)}
+
+/* sezioni */
+main{padding:12px 0 40px}
+section{padding:clamp(40px,7vw,64px) 0 8px}
+.head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.num{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--c);min-width:2ch}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-.02em;line-height:1;margin:0;flex:1}
+.count{font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums}
+
+ul{list-style:none;margin:0;padding:0}
+li a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--faint);text-decoration:none}
+li a::before{content:"";position:absolute;left:-18px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--c);transform:translateY(-50%) scale(0);transition:transform .25s}
+li a:hover::before,li a:focus-visible::before{transform:translateY(-50%) scale(1)}
+li a:focus-visible{outline:none}
+.t{font-size:1.18rem;font-weight:500;letter-spacing:-.01em;transition:color .2s}
+li a:hover .t,li a:focus-visible .t{color:var(--c)}
+.d{grid-column:1;color:var(--soft);font-size:.95rem}
+.meta{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:14px}
+.tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--faint);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.arr{font-size:1.25rem;color:var(--soft);transition:transform .25s,color .2s}
+li a:hover .arr,li a:focus-visible .arr{transform:translateX(5px);color:var(--c)}
+.empty{padding:22px 0;color:var(--soft);font-family:var(--serif);font-style:italic;font-size:1.1rem;border-bottom:1px solid var(--faint)}
+.none{padding:60px 0;text-align:center;color:var(--soft);font-family:var(--serif);font-style:italic;font-size:1.2rem}
+
+footer{border-top:1px solid var(--faint);margin-top:40px;padding:28px 0 48px;color:var(--soft);font-size:.85rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration-color:var(--faint);text-underline-offset:3px}
+
+@media (max-width:600px){
+  .tag{display:none}
+  .bar .wrap{flex-direction:column;align-items:stretch;gap:10px}
+  .search{flex:none}
+  li a::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="eyebrow">Liceo Scientifico «B. Cavalieri» · Verbania</p>
+  <h1>Didattica<em>.</em></h1>
+  <p class="lead">Materiali interattivi per studiare, ripassare ed esercitarsi: simulazioni, esercizi con correzione e schede di ripasso. A cura di <b>Vincenzo Fatigati</b>.</p>
+</header>
+
+<nav class="bar" aria-label="Discipline">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="q" type="search" placeholder="Cerca…" aria-label="Cerca un materiale">
+  </div>
+</nav>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  <span>Vincenzo Fatigati · materiali con licenza CC BY-NC-SA 4.0</span>
+  <a href="https://github.com/vincenzofatigati/didattica">Codice su GitHub</a>
+</footer>
+
+<script src="catalogo.js"></script>
+<script>
+(() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const main = document.getElementById('main'), chips = document.getElementById('chips'), q = document.getElementById('q');
+
+  chips.innerHTML = DISCIPLINE.map(d =>
+    `<a class="chip" href="#${slug(d.nome)}" style="--c:${esc(d.colore)}"><i></i>${esc(d.nome)} <small>${d.materiali.length}</small></a>`).join('');
+
+  function render(filter = '') {
+    const f = fold(filter.trim());
+    let shown = 0;
+    main.innerHTML = DISCIPLINE.map((d, i) => {
+      const items = d.materiali.filter(m => !f || fold([m.titolo, m.desc, m.tipo, m.classe, d.nome].join(' ')).includes(f));
+      if (f && !items.length) return '';
+      shown += items.length;
+      const rows = items.length ? `<ul>${items.map(m => `
+        <li><a href="${esc(m.link)}">
+          <span class="t">${esc(m.titolo)}</span>
+          <span class="d">${esc(m.desc)}</span>
+          <span class="meta">${m.classe ? `<span class="tag">${esc(m.classe)}</span>` : ''}${m.tipo ? `<span class="tag">${esc(m.tipo)}</span>` : ''}<span class="arr" aria-hidden="true">→</span></span>
+        </a></li>`).join('')}</ul>`
+        : `<p class="empty">In preparazione.</p>`;
+      return `<section id="${slug(d.nome)}" style="--c:${esc(d.colore)}">
+        <div class="head"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2>${esc(d.nome)}</h2>
+        <span class="count">${d.materiali.length ? d.materiali.length + (d.materiali.length === 1 ? ' materiale' : ' materiali') : ''}</span></div>
+        ${rows}</section>`;
+    }).join('') || '';
+    if (f && !shown) main.innerHTML = `<p class="none">Nessun materiale per «${esc(filter)}».</p>`;
+  }
+  q.addEventListener('input', () => render(q.value));
+  render();
+})();
+</script>
+</body>
+</html>
