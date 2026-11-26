@@ -56,6 +56,10 @@ section{padding:clamp(40px,7vw,64px) 0 8px}
 .num{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--c);min-width:2ch}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-.02em;line-height:1;margin:0;flex:1}
 .count{font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums}
+a.portal{text-decoration:none;display:inline-flex;align-items:flex-start;gap:10px;transition:color .2s}
+a.portal .go{font-family:var(--sans);font-size:.42em;line-height:1;display:grid;place-items:center;width:1.9em;height:1.9em;margin-top:.1em;border-radius:50%;border:1px solid var(--faint);color:var(--c);transition:background .2s,color .2s,border-color .2s,transform .25s}
+a.portal:hover,a.portal:focus-visible{color:var(--c);outline:none}
+a.portal:hover .go,a.portal:focus-visible .go{background:var(--c);border-color:var(--c);color:var(--bg);transform:rotate(45deg)}
 
 ul{list-style:none;margin:0;padding:0}
 li a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--faint);text-decoration:none}
@@ -131,7 +135,9 @@ footer a{text-decoration-color:var(--faint);text-underline-offset:3px}
         </a></li>`).join('')}</ul>`
         : `<p class="empty">In preparazione.</p>`;
       return `<section id="${slug(d.nome)}" style="--c:${esc(d.colore)}">
-        <div class="head"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2>${esc(d.nome)}</h2>
+        <div class="head"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2>${d.portale
+          ? `<a class="portal" href="${esc(d.portale)}" title="Apri il sito di ${esc(d.nome)}">${esc(d.nome)}<span class="go" aria-hidden="true">↗</span></a>`
+          : esc(d.nome)}</h2>
         <span class="count">${d.materiali.length ? d.materiali.length + (d.materiali.length === 1 ? ' materiale' : ' materiali') : ''}</span></div>
         ${rows}</section>`;
     }).join('') || '';

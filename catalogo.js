@@ -12,6 +12,7 @@
 
   • Per AGGIUNGERE una disciplina: copia un blocco { nome: ..., materiali: [ ... ] }.
       colore  → un colore in formato esadecimale (es. "#2f6fde")
+      portale → facoltativo: il sito della disciplina. Se c'è, il titolo della sezione diventa un link con la freccia ↗
 
   • Una disciplina senza materiali compare comunque, con la scritta "In preparazione".
 */
@@ -20,6 +21,7 @@ const DISCIPLINE = [
   {
     nome: "Matematica",
     colore: "#d2343f",
+    portale: "https://vincenzofatigati.github.io/matematica-interattiva/",
     materiali: [
       { titolo: "Le percentuali", desc: "Le tre formule, calcolatore passo passo e griglia da 100.", tipo: "esercizi",
         link: "https://vincenzofatigati.github.io/matematica-interattiva/percentuali/" },
@@ -34,6 +36,7 @@ const DISCIPLINE = [
   {
     nome: "Scienze",
     colore: "#1f8a5b",
+    portale: "https://vincenzofatigati.github.io/scienze-naturali/",
     materiali: [
       { titolo: "Keplero e Newton", desc: "Le tre leggi di Keplero e la gravitazione, con esercizi generati a caso.", tipo: "simulazione",
         link: "https://vincenzofatigati.github.io/scienze-naturali/keplero-newton/" },
@@ -42,7 +45,10 @@ const DISCIPLINE = [
   {
     nome: "Filosofia",
     colore: "#7b4fd6",
-    materiali: [],
+    materiali: [
+      { titolo: "Hobbes – Ripasso", desc: "Stato di natura, contratto e Leviatano: studio guidato e ripasso.", tipo: "ripasso", classe: "4BSC",
+        link: "https://vincenzofatigati.github.io/hobbesfilosofia/" },
+    ],
   },
   {
     nome: "Storia",
@@ -52,7 +58,10 @@ const DISCIPLINE = [
   {
     nome: "Inglese",
     colore: "#2f6fde",
-    materiali: [],
+    materiali: [
+      { titolo: "Conditionals – If clauses", desc: "Zero, first, second e third conditional: regole ed esercizi.", tipo: "esercizi", classe: "4BSC",
+        link: "https://vincenzofatigati.github.io/conditionals-4bsc/" },
+    ],
   },
   {
     nome: "Scienze umane",
