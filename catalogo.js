@@ -29,8 +29,10 @@ const DISCIPLINE = [
         link: "https://vincenzofatigati.github.io/matematica-interattiva/multipli-divisori/" },
       { titolo: "MCD e mcm", desc: "Esercizi con correzione: elenchi, scomposizione, problemi.", tipo: "esercizi",
         link: "https://vincenzofatigati.github.io/matematica-interattiva/mcd-mcm/" },
-      { titolo: "Quadrato di binomio", desc: "Sviluppo passo passo con il disegno delle aree.", tipo: "simulazione",
+      { titolo: "Quadrato di binomio", desc: "Scopri da dove viene il doppio prodotto, esercitati con la correzione e impara a scomporre il trinomio.", tipo: "simulazione",
         link: "https://vincenzofatigati.github.io/matematica-interattiva/quadrato-binomio/" },
+      { titolo: "Somma per differenza", desc: "Scopri perché i prodotti misti si annullano e impara a riconoscere la differenza di quadrati.", tipo: "simulazione",
+        link: "https://vincenzofatigati.github.io/matematica-interattiva/somma-differenza/" },
     ],
   },
   {
