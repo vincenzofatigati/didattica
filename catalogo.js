@@ -53,7 +53,10 @@ const DISCIPLINE = [
   {
     nome: "Storia",
     colore: "#c27a12",
-    materiali: [],
+    materiali: [
+      { titolo: "Il continente meticcio. L’America del Settecento", desc: "Popoli e culture nell’America del Settecento.", tipo: "video 1 di 3", classe: "4BSC",
+        link: "https://drive.google.com/file/d/1-gMNQPlDMBFgSDU_3p_NFwbFdSe2bXyj/view?usp=sharing" },
+    ],
   },
   {
     nome: "Inglese",
