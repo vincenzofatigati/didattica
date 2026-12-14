@@ -73,4 +73,12 @@ const DISCIPLINE = [
     colore: "#d0457f",
     materiali: [],
   },
+  {
+    nome: "Scienze motorie",
+    colore: "#00695d",
+    materiali: [
+      { titolo: "Tchoukball in campo", desc: "Segui 11 lezioni animate, arbitra 10 azioni e verifica le regole del gioco a 7 con 12 domande.", tipo: "simulazione",
+        link: "tchoukball/" },
+    ],
+  },
 ];
